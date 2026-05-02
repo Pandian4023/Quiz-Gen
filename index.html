@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BrainBurst Quiz App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Start Screen ─────────────────────────────────────── -->
+  <div class="screen" id="start-screen">
+    <div class="card start-card">
+      <span class="logo">🧠</span>
+      <h1 class="title">BrainBurst <span>Quiz</span></h1>
+      <p class="subtitle">Test your general knowledge with 10 fun questions!</p>
+      <div class="info-row">
+        <div class="info-chip">📋 10 Questions</div>
+        <div class="info-chip">⏱ 20 sec each</div>
+        <div class="info-chip">🏆 Score tracked</div>
+      </div>
+      <button class="btn btn-start" id="start-btn">Let's Go! 🚀</button>
+    </div>
+  </div>
+
+  <!-- ── Quiz Screen ──────────────────────────────────────── -->
+  <div class="screen hidden" id="quiz-screen">
+    <div class="card quiz-card">
+
+      <div class="quiz-header">
+        <div class="q-counter" id="q-counter">Question 1 of 10</div>
+        <div class="score-chip">⭐ <span id="live-score">0</span></div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="timer-row">
+        <div class="timer-bar-track">
+          <div class="timer-bar-fill" id="timer-bar"></div>
+        </div>
+        <div class="timer-text" id="timer-text">20</div>
+      </div>
+
+      <div class="question-box" id="question-text">Loading...</div>
+      <div class="options-grid"  id="options-grid"></div>
+      <div class="feedback hidden" id="feedback"></div>
+      <button class="btn btn-next hidden" id="next-btn">Next →</button>
+
+    </div>
+  </div>
+
+  <!-- ── Result Screen ────────────────────────────────────── -->
+  <div class="screen hidden" id="result-screen">
+    <div class="card result-card">
+      <span class="result-emoji" id="result-emoji">🎉</span>
+ <h2 class="result-title" id="result-title">Well Done!</h2>
+      <p class="result-sub"    id="result-sub">You answered correctly!</p>
+
+      <div class="score-circle">
+        <svg viewBox="0 0 120 120" class="ring-svg">
+          <circle class="ring-bg"   cx="60" cy="60" r="52"/>
+          <circle class="ring-fill" id="score-ring" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="score-label">
+          <div class="score-big" id="score-big">0</div>
+          <div class="score-out">out of 10</div>
+        </div>
+      </div>
+
+      <div class="breakdown">
+        <div class="bk-item correct">
+          <span class="bk-icon">✅</span>
+          <span class="bk-val" id="bk-correct">0</span>
+          <span class="bk-lbl">Correct</span>
+        </div>
+        <div class="bk-item wrong">
+          <span class="bk-icon">❌</span>
+          <span class="bk-val" id="bk-wrong">0</span>
+          <span class="bk-lbl">Wrong</span>
+        </div>
+        <div class="bk-item skipped">
+          <span class="bk-icon">⏭</span>
+          <span class="bk-val" id="bk-skipped">0</span>
+          <span class="bk-lbl">Skipped</span>
+        </div>
+      </div>
+
+      <div class="result-btns">
+        <button class="btn btn-restart" id="restart-btn">🔄 Play Again</button>
+        <button class="btn btn-review"  id="review-btn">📋 Review</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Review Screen ────────────────────────────────────── -->
+  <div class="screen hidden" id="review-screen">
+    <div class="card review-card">
+      <div class="review-header">
+        <h2>📋 Answer Review</h2>
+        <button class="btn-back" id="back-btn">← Back</button>
+      </div>
+      <div class="review-list" id="review-list"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
